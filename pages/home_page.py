@@ -1,5 +1,7 @@
-from appium.webdriver.common.appiumby import AppiumBy
+"""Page Object de la pantalla principal de ApiDemos."""
 from pages.base_page import BasePage
+from appium.webdriver.common.appiumby import AppiumBy
+...
 
 
 class HomePage(BasePage):
@@ -7,6 +9,7 @@ class HomePage(BasePage):
 
     _ACCESSIBILITY = (AppiumBy.ACCESSIBILITY_ID, "Accessibility")
     _APP = (AppiumBy.ACCESSIBILITY_ID, "App")
+    _PREFERENCE = (AppiumBy.ACCESSIBILITY_ID, "Preference")
 
     def is_displayed(self) -> bool:
         """Verifica que la pantalla Home está visible."""
@@ -17,3 +20,9 @@ class HomePage(BasePage):
         from pages.app_page import AppPage
         self.wait_and_click(self._APP)
         return AppPage(self.driver)
+
+    def go_to_preference(self):
+        """Navega al submenú Preference y retorna PreferencePage."""
+        from pages.preference_page import PreferencePage
+        self.wait_and_click(self._PREFERENCE)
+        return PreferencePage(self.driver)

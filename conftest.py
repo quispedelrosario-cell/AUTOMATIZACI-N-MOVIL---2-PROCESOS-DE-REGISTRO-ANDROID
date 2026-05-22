@@ -35,7 +35,10 @@ def driver_saucelabs():
     Requiere SAUCE_USERNAME y SAUCE_ACCESS_KEY en el archivo .env.
     """
     os.environ["APPIUM_ENV"] = "saucelabs"
+    
     config = Config()
+    print(f"\n DEBUG - URL: {config.server_url}")
+    print(f" DEBUG - Options: {config.options.to_capabilities()}")
     drv = webdriver.Remote(
         command_executor=config.server_url,
         options=config.options

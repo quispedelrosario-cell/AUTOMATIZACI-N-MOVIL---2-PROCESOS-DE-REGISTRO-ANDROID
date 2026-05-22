@@ -7,7 +7,7 @@ Ejecutar:
 """
 import allure
 import pytest
-from scenarios import scenario_invoke_search_and_back_home, scenario_select_checks_and_back
+from scenarios import scenario_invoke_search_and_back_home, scenario_select_checks_and_back, scenario_switch_check_back, scenario_preference_dependencies_check_back    
 
 pytestmark = pytest.mark.local
 
@@ -24,3 +24,15 @@ def test_invoke_search_and_back_home(driver):
 @allure.tag("local")
 def test_select_checks_and_back(driver):
     scenario_select_checks_and_back(driver)
+
+@allure.feature("ApiDemos - Preference")
+@allure.story("Seleccionar checkbox y activar switch en Switch")
+@allure.tag("local")
+def test_switch_check_back(driver):
+    scenario_switch_check_back(driver)
+
+@allure.feature("ApiDemos - Preference")
+@allure.story("Seleccionar checkbox y configurar WiFi en Preference dependencies")          
+@allure.tag("local")
+def test_preference_dependencies_check_back(driver):
+    scenario_preference_dependencies_check_back(driver) 
