@@ -236,10 +236,14 @@ Abre el navegador automáticamente con:
 
 ## Nuevo Escenario 1:Navega Home → Preference → Switch, marca checkbox, activa switches y verifica Preference.
 
-1. Si involucra una pantalla nueva, crea `pages/nueva_pantalla.py` heredando de `BasePage`
+1. Si involucra una pantalla nueva, crea `pages/preference.py` heredando de `BasePage`
 2. Agrega la función del escenario en `scenarios.py`
 3. Llama el escenario desde `test/test_apidemos.py` (local) y `test/test_apidemos_saucelabs.py` (Sauce Labs)
 
 ---
 
-## Nuevo Escenario 2:Navega Home → Preference → Preference dependencies, marca checkbox, abre WiFi settings, introduce texto y verifica Preference dependencies.
+## Nuevo Escenario 2:Navega Home → Preference → Preference dependencies, marca checkbox
+1. Si involucra una pantalla nueva, crea `pages/preference_dependecies.py` heredando de `BasePage`
+2. Agrega la función del escenario en `scenarios.py`
+3. Llama el escenario desde `test/test_apidemos.py` (local) y `test/test_apidemos_saucelabs.py` (Sauce Labs)
+
