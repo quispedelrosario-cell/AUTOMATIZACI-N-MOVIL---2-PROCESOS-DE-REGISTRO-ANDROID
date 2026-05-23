@@ -33,6 +33,12 @@ proyecto/
 │   ├── invoke_search_page.py     # Pantalla Invoke Search
 │   ├── fragment_page.py          # Submenú Fragment
 │   └── nesting_tabs_page.py      # Pantalla Nesting Tabs
+│   ├── home_page.py              # Submenú Home
+│   ├── preference_page.py        # Submenú de Preference
+│   ├── switch_page.py            # Switch
+│   ├── preference_page.py        # Súbmenu de Preference
+│   ├── preference_dependencies_page.py          # Pantalla Fragment
+│   ├── search_page.py            # Submenú Search
 │
 ├── test/                          # Capa de pruebas
 │   ├── test_appiumdemo.py         # Tests para ejecución LOCAL
@@ -228,7 +234,7 @@ Abre el navegador automáticamente con:
 
 ---
 
-## Agregar un nuevo escenario
+## Nuevo Escenario 1:Navega Home → Preference → Switch, marca checkbox, activa switches y verifica Preference.
 
 1. Si involucra una pantalla nueva, crea `pages/nueva_pantalla.py` heredando de `BasePage`
 2. Agrega la función del escenario en `scenarios.py`
@@ -236,10 +242,4 @@ Abre el navegador automáticamente con:
 
 ---
 
-## Buenas prácticas POM
-
-- Los localizadores viven **solo** en el Page Object correspondiente
-- Los Page Objects exponen **métodos de acción**, no elementos crudos
-- Los métodos de navegación retornan el Page Object de la pantalla destino (encadenamiento)
-- Las esperas son **internas** al Page Object — los tests no usan `WebDriverWait` directamente
-- Usa `ACCESSIBILITY_ID` cuando sea posible, `ID` como segunda opción
+## Nuevo Escenario 2:Navega Home → Preference → Preference dependencies, marca checkbox, abre WiFi settings, introduce texto y verifica Preference dependencies.
